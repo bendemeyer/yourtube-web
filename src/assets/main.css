@@ -1,0 +1,45 @@
+@import url('./base.css');
+@import url('tailwindcss');
+@import url('tailwindcss-primeui');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 1.5em;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+p a {
+  color: #66f;
+}
+
+@media (width >= 1024px) {
+  .p-toolbar-center {
+    width: 50%;
+  }
+
+  .p-toolbar-center > div,
+  .p-toolbar-center .p-inputtext {
+    width: 100%;
+  }
+
+  #app {
+    padding: 0 2rem;
+  }
+}
