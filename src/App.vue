@@ -57,7 +57,7 @@ const executeSearch = () => {
   <div id="grid-container" class="grid sm:grid-cols-1 md:grid-cols-4 lg:grid-cols-5">
     <nav class="col-span-1">
       <h3><i class="pi pi-home"></i><RouterLink to="/">Home</RouterLink></h3>
-      <h3><i class="pi pi-history"></i><RouterLink to="/">History</RouterLink></h3>
+      <h3><i class="pi pi-history"></i><RouterLink to="/history">History</RouterLink></h3>
     </nav>
 
     <main class="md:col-span-3 lg:col-span-4">
@@ -78,11 +78,11 @@ nav {
 }
 
 nav h3 {
-  padding: .25em 0;
+  padding: 0.25em 0;
 }
 
 nav h3 i {
-  padding-right: .75em;
+  padding-right: 0.75em;
   color: #888888;
 }
 </style>

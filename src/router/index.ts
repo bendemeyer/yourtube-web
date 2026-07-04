@@ -26,7 +26,23 @@ const router = createRouter({
         query: route.query.q,
       }),
     },
+    {
+      path: '/history',
+      name: 'history',
+      component: () => import('../views/HistoryView.vue'),
+    },
   ],
+  scrollBehavior: (to, from, savedPosition) => {
+    if (to.hash) {
+      return { el: to.hash };
+    }
+
+    if (savedPosition) {
+      return savedPosition;
+    }
+
+    return { top: 0 };
+  },
 });
 
 export default router;

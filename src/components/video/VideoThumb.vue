@@ -5,7 +5,8 @@ const props = defineProps<{
   duration: number;
 }>();
 
-const progressStyle = `width: ${Math.floor((props.progress / props.duration) * 100)}%`;
+const percentComplete = Math.floor((props.progress / props.duration) * 100);
+const progressStyle = `width: ${percentComplete}%`;
 const backgroundStyle = `background-image: url("${props.url}")`;
 
 const durationHours = Math.floor(props.duration / 3600);
@@ -21,7 +22,7 @@ const displaySeconds = `${durationSeconds}`.padStart(2, '0');
     <div class="video-thumb-duration-overlay">
       {{ displayHours }}{{ displayMinutes }}:{{ displaySeconds }}
     </div>
-    <div v-if="progress" class="video-thumb-progress-overlay">
+    <div v-if="props.progress" class="video-thumb-progress-overlay">
       <div class="progress-meter" :style="progressStyle"></div>
     </div>
   </div>

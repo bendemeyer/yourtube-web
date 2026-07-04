@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import VideoCard from './VideoCard.vue';
-import type { VideoGetter, VideoResult } from '@/lib/videosApi';
+import type { Getter, VideoResult } from '@/lib/videosApi';
 import { onMounted, ref } from 'vue';
 
 const props = defineProps<{
-  getter: VideoGetter;
+  getter: Getter;
 }>();
 
 const canLoadMore = ref(false);
@@ -16,7 +16,7 @@ onMounted(() => {
 
 const loadMore = async () => {
   videos.value.push(...(await props.getter.nextBatch()));
-  canLoadMore.value = props.getter.isComplete();
+  canLoadMore.value = !props.getter.isComplete();
 };
 </script>
 
@@ -26,5 +26,12 @@ const loadMore = async () => {
       <VideoCard :video-details="video" />
     </li>
   </ul>
-  <Button v-if="canLoadMore" :onclick="loadMore" value="Load More..." />
+  <Button class="load-more" v-if="canLoadMore" @click="loadMore" label="Load More..." />
 </template>
+
+<style lang="css" scoped>
+.load-more {
+  margin-top: 1em;
+  float: right;
+}
+</style>

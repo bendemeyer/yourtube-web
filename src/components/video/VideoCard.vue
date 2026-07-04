@@ -30,7 +30,7 @@ const readableDate = new Date(Date.parse(props.videoDetails.published)).toLocale
       <RouterLink :to="videoLink">
         <VideoThumb
           :url="videoDetails.thumbnails[3]"
-          :progress="videoDetails.startAt || 0"
+          :progress="videoDetails.progress || 0"
           :duration="props.videoDetails.duration"
         />
       </RouterLink>

@@ -1,6 +1,5 @@
 import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 import tailwindcss from '@tailwindcss/vite';
-import basicSsl from '@vitejs/plugin-basic-ssl';
 import vue from '@vitejs/plugin-vue';
 import { fileURLToPath, URL } from 'node:url';
 import Components from 'unplugin-vue-components/vite';
@@ -16,7 +15,6 @@ export default defineConfig({
       resolvers: [PrimeVueResolver()],
     }),
     tailwindcss(),
-    basicSsl(),
   ],
   resolve: {
     alias: {
@@ -26,8 +24,10 @@ export default defineConfig({
   envDir: 'src/env',
   server: {
     proxy: {
-      '^/api/': 'http://localhost:8080',
-      '^/proxy/': 'http://localhost:8080',
+      '^/api': {
+        target: 'http://localhost:8080',
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
     },
   },
 });
