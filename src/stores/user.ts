@@ -2,7 +2,8 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
 export const useUserStore = defineStore('user', () => {
-  const id = ref('2');
+  // Specify a dummy user account at runtime until auth gets implemented
+  const id = ref(import.meta.env.VITE_USER_ID);
   const name = ref('');
   const avatar = ref('');
   const googleToken = ref('');
