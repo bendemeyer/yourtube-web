@@ -35,6 +35,7 @@
     "linkify-html": "^4.3.2",
     "linkifyjs": "^4.3.2",
     "pinia": "^3.0.3",
+    "pinia-plugin-persistedstate": "^4.7.1",
     "primeicons": "^7.0.0",
     "primevue": "^4.3.9",
     "tailwindcss-primeui": "^0.6.1",

@@ -71,7 +71,7 @@ export class VideoGetter implements Getter {
   private params: Record<string, string | string[]>;
   private nextPage: string = '';
   private exhausted: boolean = false;
-  private readonly url: string = `/user/${getUserId()}/videos`;
+  private readonly url: string = `/user/${getUserId()}/video`;
 
   constructor(params: Record<string, string | string[]>) {
     this.params = params;
@@ -131,7 +131,7 @@ export class VideoGetter implements Getter {
 
 export class HistoryGetter implements Getter {
   public async nextBatch() {
-    const url = `/user/${getUserId()}/views`;
+    const url = `/user/${getUserId()}/view`;
     const result = await client.get(url);
     const response = result.data as VideosResponse;
     if (result.status !== 200) {
